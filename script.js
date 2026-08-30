@@ -1,40 +1,8 @@
-/* Mirpur Plumber Service — lightweight interaction layer
-   No dependencies, no external libraries. */
+/* Mirpur Plumber Service — lightweight interaction layer (v2)
+   No dependencies, no external libraries, minimal motion. */
 
 (function () {
   "use strict";
-
-  /* ---------- Scroll-reveal for cards & sections ---------- */
-  var revealTargets = document.querySelectorAll(
-    ".service-card, .pricing-card, .why-card, .review-card, .gallery-item, .faq-item, .section-head"
-  );
-
-  revealTargets.forEach(function (el) {
-    el.classList.add("reveal");
-  });
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    revealTargets.forEach(function (el) {
-      io.observe(el);
-    });
-  } else {
-    // Fallback: no IntersectionObserver support, just show everything
-    revealTargets.forEach(function (el) {
-      el.classList.add("in-view");
-    });
-  }
 
   /* ---------- FAQ: keep only one answer open at a time ---------- */
   var faqItems = document.querySelectorAll(".faq-item");

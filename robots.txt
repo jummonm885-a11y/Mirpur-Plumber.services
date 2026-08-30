@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://jummonm885-a11y.github.io/Mirpur-Plumber.services/sitemap.xml
